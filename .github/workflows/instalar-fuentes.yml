@@ -1,0 +1,30 @@
+name: Incorporar codigo de ProfeKit
+on:
+  push:
+    paths:
+      - 'proyecto-fuente.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extraer proyecto verificado
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .importacion
+          unzip -q proyecto-fuente.zip -d .importacion
+          test -f .importacion/DocenteKit_Produccion_v2/package.json
+          test -f .importacion/DocenteKit_Produccion_v2/worker/index.js
+          cp -a .importacion/DocenteKit_Produccion_v2/. .
+          rm -rf .importacion
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Incorporar codigo completo de DocenteKit v2'
+            git push origin HEAD:main
+          fi
