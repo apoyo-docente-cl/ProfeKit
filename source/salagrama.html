@@ -997,7 +997,8 @@
                                 // CASO B: Encontramos solo columna de nombres (sin apellidos formales)
                                 else if (nIdx !== -1 && row[nIdx] && aIdx === -1) {
                                     finalName = String(row[nIdx]);
-                                }                                // CASO C: Encontramos la columna universal (Ej. "Estudiante" o adivinada)
+                                }
+                                // CASO C: Encontramos la columna universal (Ej. "Estudiante" o adivinada)
                                 else if (fullNameIdx !== -1 && row[fullNameIdx]) {
                                     finalName = String(row[fullNameIdx]);
                                 }
@@ -1996,7 +1997,8 @@
                                     <p class="text-[10px] text-amber-600 font-medium hidden sm:block">Arrastra a un estudiante hacia una mesa vacía en el mapa de abajo.</p>
                                 </div>
                                 <div class="flex gap-2 overflow-x-auto pb-2 px-2 custom-scrollbar">
-                                    ${benchedList.map(s => `                                        <div tabindex="0" role="button" onclick="App.selectBench('${s.id}')" onkeydown="if(event.key==='Enter'){App.selectBench('${s.id}')}" draggable="true" ondragstart="App.handleDragStart(event, '${s.id}', '')" class="bg-white px-3 py-2 rounded-lg border border-amber-200 shadow-sm flex items-center gap-2 cursor-grab hover:border-amber-400 hover:shadow-md transition-all group shrink-0 w-48">
+                                    ${benchedList.map(s => `
+                                        <div tabindex="0" role="button" onclick="App.selectBench('${s.id}')" onkeydown="if(event.key==='Enter'){App.selectBench('${s.id}')}" draggable="true" ondragstart="App.handleDragStart(event, '${s.id}', '')" class="bg-white px-3 py-2 rounded-lg border border-amber-200 shadow-sm flex items-center gap-2 cursor-grab hover:border-amber-400 hover:shadow-md transition-all group shrink-0 w-48">
                                             <i data-lucide="grip-vertical" class="w-4 h-4 text-slate-300 group-hover:text-amber-500"></i>
                                             <div class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 font-black text-[10px] shrink-0">${esc(s.name.charAt(0).toUpperCase())}</div>
                                             <span class="text-xs font-bold text-slate-700 truncate">${esc(s.name)}</span>

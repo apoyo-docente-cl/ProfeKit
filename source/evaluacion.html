@@ -997,7 +997,8 @@
                     const w=canvas.width,h=canvas.height;
                     if(w < 15 || h < 15)return null;
                     const x0=Math.round(w*.065),x1=Math.round(w*.94);
-                    const bloque=ctx.getImageData(0,0,w,h).data;                    const filas=[];
+                    const bloque=ctx.getImageData(0,0,w,h).data;
+                    const filas=[];
                     for(let yy=0;yy<h;yy+=2){
                         let puntos=0;
                         for(let xx=x0;xx<x1;xx+=3){
@@ -1997,6 +1998,7 @@
                 setNuevoEstudianteDirecto('');
                 setIsEditCursoModalOpen(true);
             };
+
             const handleAddEstudianteDirecto = (e) => {
                 if (e.key === 'Enter' || e.type === 'click') {
                     e.preventDefault();
@@ -2995,7 +2997,8 @@ Responde ÚNICAMENTE JSON. Lenguaje pedagógico español de Chile.`;
                     if (multipleSeleccion.length) {
                         seccion('I. SELECCIÓN MÚLTIPLE');
                         multipleSeleccion.forEach((p, i) => {
-                            const altoPregunta = lineas(`${i+1}. ${p.enunciado}`, 10).length * 5.1 +                                p.alternativas.reduce((acc, alt) => acc + lineas(alt, 9.5, ancho-12).length * 4.8 + 1, 0) + 8;
+                            const altoPregunta = lineas(`${i+1}. ${p.enunciado}`, 10).length * 5.1 +
+                                p.alternativas.reduce((acc, alt) => acc + lineas(alt, 9.5, ancho-12).length * 4.8 + 1, 0) + 8;
                             if (altoPregunta > tope - 25) throw new Error(`La pregunta ${i+1} es demasiado extensa para una página. Acorta el enunciado o sus alternativas.`);
                             reservar(altoPregunta);
                             bloque(`${i + 1}. ${p.enunciado}${multipleActual.mostrarPuntajes !== false ? ` (${p.puntaje ?? 1} pts)` : ''}`, 10, true, 0, 2);
@@ -3994,7 +3997,8 @@ Responde con texto claro, usa emojis en titles de cada sección, y no incluyas a
                         filename = `Cotejo_${cotejoActual.titulo.replace(/\s+/g, '_')}.xlsx`;
                         window.XLSX.utils.book_append_sheet(wb, ws, "Lista de Cotejo");
                     } else if (tipoInstrumento === 'escala') {
-                        const headers = ["N°", "Indicador Observable", ...escalaColumnas.map(c => `${c.nombre} (${c.puntaje})`), "Observaciones"];                        ws = window.XLSX.utils.aoa_to_sheet([headers, ...escalaIndicadores.map((ind, i) => [i + 1, ind.texto, ...escalaColumnas.map(()=>""), ""])]);
+                        const headers = ["N°", "Indicador Observable", ...escalaColumnas.map(c => `${c.nombre} (${c.puntaje})`), "Observaciones"];
+                        ws = window.XLSX.utils.aoa_to_sheet([headers, ...escalaIndicadores.map((ind, i) => [i + 1, ind.texto, ...escalaColumnas.map(()=>""), ""])]);
                         ws['!cols'] = [{wch: 5}, {wch: 50}, ...escalaColumnas.map(() => ({wch: 15})), {wch: 30}];
                         filename = `Escala_${escalaActual.titulo.replace(/\s+/g, '_')}.xlsx`;
                         window.XLSX.utils.book_append_sheet(wb, ws, "Escala de Apreciación");
@@ -4993,7 +4997,8 @@ Prof. Víctor Acevedo.`} className="w-full p-3 border border-neutral-200 rounded
                                                         ))}
                                                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                                                             <span className="text-xs text-neutral-400">{p.alternativas.length} alternativas · Mínimo {MIN_ALTERNATIVAS_MULTIPLE}, máximo {MAX_ALTERNATIVAS_MULTIPLE}</span>
-                                                            <button type="button" disabled={p.alternativas.length >= MAX_ALTERNATIVAS_MULTIPLE} onClick={()=>agregarAlternativaMultiple(p.id)} className="bg-indigo-50 text-indigo-600 hover:bg-indigo-100 disabled:bg-neutral-100 disabled:text-neutral-400 disabled:cursor-not-allowed px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1"><Plus size={15}/> Agregar alternativa</button>                                                        </div>
+                                                            <button type="button" disabled={p.alternativas.length >= MAX_ALTERNATIVAS_MULTIPLE} onClick={()=>agregarAlternativaMultiple(p.id)} className="bg-indigo-50 text-indigo-600 hover:bg-indigo-100 disabled:bg-neutral-100 disabled:text-neutral-400 disabled:cursor-not-allowed px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1"><Plus size={15}/> Agregar alternativa</button>
+                                                        </div>
                                                         {p.correcta === null && <p role="status" className="text-xs font-semibold text-amber-700">Eliminaste la alternativa correcta. Selecciona una nueva respuesta antes de descargar.</p>}
                                                     </div>
                                                     <div className="sm:pl-12 space-y-3"><div className="flex flex-wrap items-center gap-2"><label className="cursor-pointer inline-flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-lg text-xs font-bold text-indigo-700 hover:bg-indigo-50">{cargandoImagenPregunta===p.id ? <Loader2 size={14} className="animate-spin"/> : <Upload size={14}/>} {cargandoImagenPregunta===p.id ? 'Cargando imagen…' : p.imagenSrc ? 'Cambiar imagen' : 'Cargar imagen'}<input type="file" accept=".png,.jpg,.jpeg,.webp" className="hidden" disabled={!!cargandoImagenPregunta} onChange={e=>manejarImagenManualPregunta('seleccion', p.id, e)} /></label><button type="button" disabled={!!regenerandoPregunta || cargandoImagenPregunta===p.id} onClick={()=>generarImagenPreguntaIA('seleccion', p.id)} className="inline-flex items-center gap-2 bg-violet-50 text-violet-700 hover:bg-violet-100 px-3 py-2 rounded-lg text-xs font-bold disabled:opacity-40">{regenerandoPregunta===`img-${p.id}` ? <Loader2 size={14} className="animate-spin"/> : <Sparkles size={14}/>} {regenerandoPregunta===`img-${p.id}` ? 'Generando imagen…' : p.imagenSrc && p.origenImagen==='ia' ? 'Regenerar imagen IA' : 'Generar imagen IA'}</button>{p.imagenSrc && <button type="button" onClick={()=>quitarImagenPregunta('seleccion', p.id)} className="inline-flex items-center gap-2 bg-red-50 text-red-600 hover:bg-red-100 px-3 py-2 rounded-lg text-xs font-bold"><Trash2 size={14}/> Quitar imagen</button>}</div>{(regenerandoPregunta===`img-${p.id}` || cargandoImagenPregunta===p.id) && <IndicadorImagenEnProceso mensaje={cargandoImagenPregunta===p.id ? 'Cargando y preparando imagen…' : 'Generando imagen pedagógica con IA…'}/>} {p.imagenSrc && <div className="rounded-2xl border border-slate-200 bg-white p-3"><img src={p.imagenSrc} alt={p.imagenAlt || 'Imagen de apoyo'} className="w-full max-h-56 object-contain rounded-xl bg-slate-50" />{p.descripcionImagen && <p className="text-xs text-slate-500 mt-2 text-center">{p.descripcionImagen}</p>}</div>}<div><label className="block text-xs font-bold text-neutral-500 uppercase mb-1">Texto alternativo / descripción de la imagen</label><textarea value={p.imagenAlt || ''} onChange={e=>editarMultipleSeleccion(p.id,{imagenAlt:e.target.value})} placeholder="Describe brevemente la imagen o indica qué muestra" className="w-full p-2.5 bg-white border border-neutral-200 rounded-lg text-sm min-h-[52px]"/></div></div>
