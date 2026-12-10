@@ -32,7 +32,7 @@ function walk(dir){
  }
 }
 walk(root);
-const portal=readFileSync(path.join(root,'assets','portal-0.js'),'utf8');
+const portal=readdirSync(path.join(root,'assets')).filter(name=>/^portal-\d+\.js$/.test(name)).map(name=>readFileSync(path.join(root,'assets',name),'utf8')).join('\n');
 if(!portal.includes(base+'/evaluacion/')||!portal.includes(base+'/salagrama/'))throw Error('No se pudieron configurar rutas de los módulos');
 const index=readFileSync(path.join(root,'index.html'),'utf8');
 if(!index.includes(base+'/assets/'))throw Error('No se pudieron configurar recursos del portal');
