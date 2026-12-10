@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<script>try { localStorage.removeItem("gemini_api_key"); } catch {}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8faff">
+<meta name="description" content="DocenteKit: Asistente de Evaluación y Salagrama, dos herramientas gratuitas en una sola plataforma.">
+<title>DocenteKit | Evaluaciones y Salagrama · Seguridad reforzada</title>
+<style>
+  :root{color-scheme:light;--ink:#14213a;--muted:#67758a;--primary:#4f46e5;--paypal:#0070ba;--edge:#e1e7f1;--bg:#f6f8fc;--shadow:0 18px 52px rgba(24,40,84,.07);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);letter-spacing:-.012em}
+  button,a{font:inherit}
+  a{color:inherit;text-decoration:none}
+  button{cursor:pointer}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  :is(button,a,iframe):focus-visible{outline:3px solid #a5b4fc;outline-offset:3px}
+  button:active{transform:translateY(1px)}
+  [hidden]{display:none!important}
+  #portal{height:100dvh;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
+  .main-header{height:78px;flex-shrink:0;padding:0 clamp(16px,3.2vw,48px);display:flex;align-items:center;gap:clamp(10px,1.9vw,28px);background:#fff;border-bottom:1px solid var(--edge);position:relative;z-index:25}
+  .brand{display:flex;align-items:center;gap:12px;min-width:225px;white-space:nowrap}
+  .brandmark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#4f46e5,#7778f1);box-shadow:0 8px 18px #6366f133;color:#fff;flex-shrink:0}
+  .brand strong{display:block;font-size:19px;font-weight:850;letter-spacing:-.055em}
+  .brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:2px;letter-spacing:.01em}
+  .main-nav{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+  .main-nav a{display:flex;align-items:center;gap:8px;color:#66758a;padding:11px 14px;white-space:nowrap;border-radius:11px;font-size:13px;font-weight:750;transition:background .2s,color .2s}
+  .main-nav a:hover{background:#f2f4ff;color:#4338ca}
+  .main-nav a[aria-current=page]{background:#eef2ff;color:#4338ca}
+  .main-nav a svg{width:17px;height:17px;flex-shrink:0}
+  .header-right{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .portal-donate{border:1px solid #005ea6;background:var(--paypal);color:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 15px;box-shadow:0 5px 14px #0070ba27;font-size:13px;font-weight:800;transition:background .2s,box-shadow .2s}
+  .portal-donate:hover{background:#005ea6;box-shadow:0 7px 18px #0070ba38}
+  .portal-donate svg{width:17px;height:17px}
+  .workspace-title{display:flex;align-items:center;gap:10px;min-width:0}
+  .workspace-title .current-app{font-weight:800;color:#273856}
+  .workspace-title .trail{font-size:13px;color:#64748b}
+  .workspace-title svg{width:14px;height:14px;color:#94a3b8}
+  .workspace-bar{height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 clamp(16px,3.2vw,48px);background:#fff;border-bottom:1px solid var(--edge)}
+  .work-actions{display:flex;align-items:center;gap:10px}
+  .text-action{border:1px solid #dbe3f0;background:#fff;color:#475569;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:750;white-space:nowrap}
+  .text-action:hover{background:#f5f7ff;color:#4338ca}
+  .text-action svg{width:15px;height:15px}
+  .back-link{font-size:13px;font-weight:740;color:#4338ca;display:inline-flex;gap:6px;align-items:center;padding:8px 0}
+  .back-link:hover{text-decoration:underline}
+  .back-link svg{width:16px;height:16px}
+  #workspace{display:flex;flex:1;min-height:0;position:relative;background:#f5f7fb}
+  .app-frame{width:100%;height:100%;border:0;display:block;background:#fff}
+  .frame-status{position:absolute;inset:0;background:#f5f7fb;display:flex;justify-content:center;align-items:center;z-index:8;padding:24px}
+  .frame-status-card{max-width:370px;padding:30px 24px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;text-align:center;box-shadow:var(--shadow);display:flex;align-items:center;flex-direction:column;gap:10px}
+  .frame-status h3{margin:2px 0 0;font-size:17px}
+  .frame-status p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+  .spinner{width:28px;height:28px;border:3px solid #dde4ff;border-top-color:var(--primary);border-radius:50%;animation:spin 1.1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #home{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:radial-gradient(circle at 88% 10%,#eaeaff 0,transparent 26%),radial-gradient(circle at 12% 45%,#edf7ff 0,transparent 34%),#f8faff}
+  .home-container{max-width:1190px;margin:0 auto;padding:clamp(22px,4vw,56px) clamp(16px,3vw,34px) 35px}
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:24px;margin-bottom:34px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;letter-spacing:.14em;color:#5445d7;font-size:10px;font-weight:900;text-transform:uppercase}
+  .eyebrow::before{content:"";width:7px;height:7px;background:#6d5af8;border-radius:50%}
+  h1{font-size:clamp(34px,4.5vw,56px);line-height:1.09;letter-spacing:-.055em;max-width:690px;margin:15px 0 17px;font-weight:880}
+  h1 em{font-style:normal;background:linear-gradient(115deg,#5845d8,#2364c6);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .hero-lead{max-width:620px;font-size:16px;color:#5b6880;line-height:1.7;margin:0}
+  .hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .primary-link,.secondary-link{display:inline-flex;align-items:center;gap:8px;min-height:45px;padding:0 18px;border-radius:11px;font-size:13px;font-weight:800;transition:.2s}
+  .primary-link{background:#4f46e5;color:#fff;box-shadow:0 8px 19px #4f46e52e}
+  .primary-link:hover{background:#4338ca;transform:translateY(-1px)}
+  .secondary-link{border:1px solid #dbe2f3;color:#3f4763;background:#fff}
+  .secondary-link:hover{border-color:#c7d2fe;background:#f6f5ff}
+  .primary-link svg,.secondary-link svg{width:17px;height:17px}
+  .hero-visual{min-height:236px;position:relative;padding:10px;display:flex;align-items:center;justify-content:center}
+  .floating-window{background:#fff;border:1px solid #e4e9f6;box-shadow:0 18px 60px #272c6a1c;border-radius:17px;padding:16px;max-width:300px;width:100%;transform:rotate(-3deg)}
+  .mini-top{display:flex;align-items:center;gap:6px;color:#9ca5b4;font-size:10px;font-weight:750;padding-bottom:12px;border-bottom:1px solid #eef0f5}
+  .mini-dot{width:7px;height:7px;border-radius:50%;background:#d4d9ec}
+  .mini-line{height:8px;border-radius:7px;background:#e9edfa;margin:9px 0}
+  .mini-row{display:flex;align-items:center;justify-content:space-between;border:1px solid #edf0fa;padding:8px 9px;border-radius:7px;margin-top:7px}
+  .mini-row .mini-line{margin:0;width:55%}
+  .mini-row b{font-size:9px;color:#4f46e5;background:#eef2ff;border-radius:5px;padding:4px 5px}
+  .float-badge{position:absolute;right:0;bottom:0;background:#fff;border:1px solid #e5eaf4;border-radius:13px;padding:12px 15px;box-shadow:0 13px 34px #1e316c17;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:780;color:#263c5b;transform:rotate(4deg)}
+  .float-badge .badge-icon{width:32px;height:32px;border-radius:9px;background:#eaf5ff;color:#0070ba;display:grid;place-items:center}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 16px}
+  .section-head h2{margin:0;font-size:21px;letter-spacing:-.04em}
+  .section-head span{color:#8a96a9;font-size:12px;font-weight:650}
+  .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .tool-card{display:block;cursor:pointer;color:inherit;border-radius:22px;background:#fff;border:1px solid #e0e7f2;box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s}
+  .tool-card:focus-visible{outline:3px solid #7776ee;outline-offset:4px}
+  .tool-card:hover,.tool-card:focus-visible{transform:translateY(-3px);box-shadow:0 19px 48px #1c2f6b18}
+  .tool-card-visual{height:165px;padding:21px 23px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+  .tool-card-visual.eval{background:linear-gradient(118deg,#eef0ff,#f8f9ff)}
+  .tool-card-visual.sala{background:linear-gradient(118deg,#ecf8ff,#f8fbff)}
+  .tool-card-visual::after{content:"";position:absolute;right:-60px;bottom:-120px;width:220px;height:220px;border-radius:50%;border:48px solid rgba(108,108,224,.06)}
+  .card-big-icon{display:grid;place-items:center;width:72px;height:72px;border-radius:19px;background:#fff;box-shadow:0 9px 28px #4753a417;color:#4f46e5}
+  .tool-card-visual.sala .card-big-icon{color:#0070ba}
+  .card-big-icon svg{width:39px;height:39px}
+  .preview-stack{background:#fff;width:177px;height:125px;border-radius:11px;border:1px solid #e1e7f0;box-shadow:0 14px 20px #27356518;transform:rotate(5deg) translate(5px,19px);padding:13px;position:relative;z-index:1}
+  .preview-stack .bar{height:8px;border-radius:5px;background:#dfe3fd;margin-bottom:8px}
+  .preview-stack .bar.short{width:58%;background:#a7affb}
+  .preview-stack .bar.medium{width:75%}
+  .preview-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:11px}
+  .preview-seats i{height:22px;border-radius:5px;background:#e7f3fa;border:1px solid #c4e3fa}
+  .preview-seats i:nth-child(3n){background:#b0d7f4}
+  .tool-card-body{padding:22px 24px 24px}
+  .pill{display:inline-block;border-radius:40px;padding:5px 9px;background:#f1f3ff;color:#4f46e5;font-size:10px;letter-spacing:.045em;font-weight:850;text-transform:uppercase}
+  .sala-pill{background:#edf8ff;color:#006ba9}
+  .tool-card h3{font-size:20px;letter-spacing:-.04em;margin:12px 0 8px}
+  .tool-card p{margin:0;color:#67758a;font-size:13px;line-height:1.65;min-height:44px}
+  .tool-features{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 21px}
+  .tool-features span{font-size:11px;color:#6b7990;background:#f6f8fc;border-radius:6px;padding:7px 9px;font-weight:650}
+  .card-open{border:none;display:flex;align-items:center;justify-content:space-between;width:100%;background:#f5f5ff;padding:13px 15px;border-radius:11px;color:#4338ca;font-size:13px;font-weight:850;transition:background .16s}
+  .tool-card:hover .card-open,.tool-card:focus-visible .card-open{background:#eaeaff}
+  .tool-card.sala-card .card-open{color:#006fae;background:#eff9ff}
+  .tool-card.sala-card:hover .card-open,.tool-card.sala-card:focus-visible .card-open{background:#dff2ff}
+  .card-open svg{height:17px;width:17px}
+  .help-strip{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--edge);border-radius:16px;padding:16px 18px;margin-top:24px;color:#556378;line-height:1.5;font-size:12px}
+  .help-strip svg{width:20px;height:20px;flex:0 0 auto;color:#4f46e5}
+  .help-strip strong{color:#263752}
+  .home-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:25px 0 0;color:#94a1b2;font-size:11px;flex-wrap:wrap}
+  .home-foot a{color:#0070ba;font-weight:750}
+  dialog{width:min(94vw,470px);max-height:calc(100dvh - 30px);overflow:auto;border:0;border-radius:21px;padding:0;box-shadow:0 28px 90px #101d3b59;background:#fff;color:#203149}
+  dialog::backdrop{background:#0d17399c;backdrop-filter:blur(5px)}
+  .dialog-head{display:flex;align-items:start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--edge);padding:20px 23px}
+  .dialog-head small{display:block;color:#0070ba;font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}
+  .dialog-head h2{font-size:20px;letter-spacing:-.04em;margin:0}
+  .dialog-close{background:#f1f5f9;border:none;border-radius:9px;width:36px;height:36px;display:grid;place-items:center;font-size:21px;color:#475569}
+  .dialog-body{padding:20px 23px 23px}
+  .dialog-body>p{color:#64748b;font-size:13px;line-height:1.7;margin:0 0 18px}
+  #portal-paypal-container{min-height:40px}
+  .paypal-meta{text-align:center;color:#94a3b8;font-size:11px;margin-top:14px}
+  .error-note{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:10px;padding:11px;font-size:13px;line-height:1.6}
+  @media(max-width:1130px){.brand{min-width:0}.brand small{display:none}.main-nav a{padding:10px}.main-nav a span{font-size:12px}}
+  @media(max-width:880px){.main-header{height:auto;min-height:65px;flex-wrap:wrap;gap:0;padding:10px 16px 0}.brand{flex:1}.brand strong{font-size:17px}.main-nav{order:3;width:100%;flex-basis:100%;overflow:auto;gap:6px;padding:8px 0 6px}.main-nav a{padding:9px 12px}.header-right{margin-left:auto}.portal-donate{padding:9px 11px}.main-nav a span{font-size:12px}.workspace-bar{padding:0 16px}.hero{grid-template-columns:1fr}.hero-visual{display:none}.home-container{max-width:760px}.tool-card-visual{height:135px}}
+  @media(max-width:640px){.main-header{padding:8px 12px 0}.brandmark{width:36px;height:36px;border-radius:10px}.brand strong{font-size:16px}.portal-donate .donate-text{display:none}.portal-donate{width:40px;height:37px;padding:0}.main-nav a{padding:9px 8px}.main-nav a svg{width:15px;height:15px}.main-nav a span{font-size:11px}.workspace-bar{height:45px;padding:0 12px}.workspace-title .trail{display:none}.text-action{padding:7px 10px}.text-action .wide{display:none}.home-container{padding:26px 15px 32px}.hero{margin-bottom:27px}h1{font-size:35px}.hero-lead{font-size:14px}.tool-grid{grid-template-columns:1fr}.section-head h2{font-size:19px}.tool-card-visual{height:134px}.tool-card p{min-height:0}.tool-card-body{padding:18px}.help-strip{padding:14px}.brand small{display:none}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="portal">
+  <header class="main-header">
+    <a class="brand" href="#/inicio" aria-label="DocenteKit, volver al inicio">
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h6a3 3 0 0 1 3 3V20a4.4 4.4 0 0 0-3.5-1.8H3.5V5.5z"/><path d="M20.5 5.5h-6a3 3 0 0 0-3 3V20a4.4 4.4 0 0 1 3.5-1.8h5.5V5.5z"/></svg></span>
+      <span><strong>DocenteKit</strong><small>Herramientas para enseñar mejor</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación del portal">
+      <a href="#/inicio" id="nav-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Inicio</span></a>
+      <a href="#/evaluaciones" id="nav-eval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Asistente de Evaluación</span></a>
+      <a href="#/salagrama" id="nav-sala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Salagrama</span></a>
+    </nav>
+    <div class="header-right"><button type="button" class="portal-donate" id="portal-donate" aria-label="Apoyar el proyecto con PayPal" title="Apoyar con PayPal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.5a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="donate-text">Apoyar con PayPal</span></button></div>
+  </header>
+  <section id="home" aria-label="Inicio del portal">
+    <div class="home-container">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Un espacio para tu trabajo docente</span>
+          <h1>Dos herramientas.<br><em>Un solo lugar.</em></h1>
+          <p class="hero-lead">Diseña evaluaciones y organiza tu sala de clases con una experiencia simple, conectada por una misma navegación y pensada para ahorrar tiempo.</p>
+          <div class="hero-links"><a class="primary-link" href="#/evaluaciones">Crear una evaluación <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="secondary-link" href="#/salagrama">Organizar mi sala <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true"><div class="floating-window"><div class="mini-top"><i class="mini-dot"></i><i class="mini-dot"></i><i class="mini-dot"></i> Panel de trabajo</div><div class="mini-line" style="width:68%"></div><div class="mini-line" style="width:42%;background:#d6d8fb"></div><div class="mini-row"><div class="mini-line"></div><b>Listo</b></div><div class="mini-row"><div class="mini-line" style="width:65%"></div><b>PDF</b></div><div class="mini-row"><div class="mini-line" style="width:46%"></div><b>Curso</b></div></div><div class="float-badge"><span class="badge-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Preparado para tus clases</div></div>
+      </div>
+      <div class="section-head"><h2>¿Qué necesitas hacer hoy?</h2><span>Elige una herramienta para comenzar</span></div>
+      <div class="tool-grid">
+        <a class="tool-card" href="#/evaluaciones" aria-label="Abrir Asistente de Evaluación">
+          <div class="tool-card-visual eval"><div class="card-big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></div><div class="preview-stack" aria-hidden="true"><div class="bar short"></div><div class="bar"></div><div class="bar medium"></div><div class="bar"></div><div class="bar short"></div></div></div>
+          <div class="tool-card-body"><span class="pill">Diseño y evaluación</span><h3>Asistente de Evaluación</h3><p>Crea instrumentos, genera preguntas con IA, corrige y revisa resultados de tus estudiantes.</p><div class="tool-features"><span>5 instrumentos</span><span>IA y PAES (Beta)</span><span>PDF y reportes</span></div><span class="card-open" aria-hidden="true">Abrir Asistente de Evaluación <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+        </a>
+        <a class="tool-card sala-card" href="#/salagrama" aria-label="Abrir Salagrama">
+          <div class="tool-card-visual sala"><div class="card-big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="preview-stack" aria-hidden="true"><div class="bar short"></div><div class="preview-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bar medium" style="margin-top:10px"></div></div></div>
+          <div class="tool-card-body"><span class="pill sala-pill">Organización del aula</span><h3>Salagrama</h3><p>Distribuye los puestos de tu curso y descarga planos desde la visión docente y estudiantil.</p><div class="tool-features"><span>Lista de estudiantes</span><span>Dos perspectivas</span><span>PDF e imagen</span></div><span class="card-open" aria-hidden="true">Abrir Salagrama <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+        </a>
+      </div>
+      <div class="help-strip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg><div><strong>Tu trabajo permanece en cada herramienta al cambiar de sección.</strong> Para conservarlo después de cerrar la página, guarda el proyecto en Salagrama y utiliza el guardado automático o el respaldo de sesión del Asistente de Evaluación. Algunas funciones requieren conexión a Internet.</div></div>
+      <p style="margin:16px 2px 0;color:#64748b;font-size:12px;line-height:1.65"><strong>Privacidad:</strong> evita ingresar RUT, diagnósticos u otros datos sensibles de estudiantes. Las consultas que generes con IA se envían a Google; guarda tus proyectos y evaluaciones en un equipo de confianza.</p>
+  <div class="home-foot"><span>DocenteKit · Herramientas gratuitas de apoyo al trabajo pedagógico</span><a href="#/salagrama">Comenzar con Salagrama</a></div>
+    </div>
+  </section>
+  <section class="workspace-bar" id="workspace-bar" hidden aria-label="Herramienta activa">
+    <div class="workspace-title"><a href="#/inicio" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 18-6-6 6-6"/></svg><span>Inicio</span></a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg><span id="workspace-label" class="current-app"></span></div>
+    <div class="work-actions"><button class="text-action" id="work-fullscreen" type="button" title="Ampliar herramienta a pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg><span class="wide">Pantalla completa</span></button></div>
+  </section>
+  <main id="workspace" aria-label="Espacio de trabajo" hidden>
+    <div id="frame-status" class="frame-status" hidden role="status" aria-live="polite"><div class="frame-status-card"><span class="spinner" id="frame-spinner" aria-hidden="true"></span><h3 id="frame-status-title">Abriendo herramienta…</h3><p id="frame-status-desc">Cargando los componentes necesarios.</p><button class="text-action" id="frame-retry" hidden type="button">Reintentar carga</button></div></div>
+    <iframe id="frame-eval" class="app-frame" title="Asistente de Evaluación" allow="clipboard-write; camera" allowfullscreen loading="eager" hidden></iframe>
+    <iframe id="frame-sala" class="app-frame" title="Salagrama" allow="clipboard-write; camera" allowfullscreen loading="eager" hidden></iframe>
+  </main>
+</div>
+<dialog id="donate-dialog" aria-labelledby="donate-title">
+ <div class="dialog-head"><div><small>Aporte voluntario · USD</small><h2 id="donate-title">Apoya este proyecto</h2></div><button class="dialog-close" id="donate-close" aria-label="Cerrar ventana de PayPal" type="button">&times;</button></div>
+ <div class="dialog-body"><p>Estas herramientas son gratuitas. Si te resultan útiles, puedes contribuir voluntariamente a su mantenimiento y desarrollo. Tú eliges el monto y PayPal gestiona el pago.</p><div id="donate-info" class="paypal-meta" role="status" aria-live="polite">Abre el formulario seguro de PayPal para continuar.</div><div id="portal-paypal-container"></div><div id="paypal-error" class="error-note" hidden>No fue posible conectar con PayPal. Revisa tu conexión o cualquier bloqueador de contenidos y vuelve a intentarlo. <button type="button" id="paypal-retry" class="text-action" style="margin-top:9px">Reintentar</button></div><div class="paypal-meta">Aporte libre · USD · Pago gestionado por PayPal</div></div>
+</dialog>
+<!-- Los dos códigos originales se conservan íntegros (con ajustes de rotulación) dentro de este archivo. -->
+<script>
+(() => {
+  'use strict';
+  const ROUTES = {inicio:'inicio', evaluaciones:'evaluaciones', salagrama:'salagrama'};
+  const elements={
+    home:document.getElementById('home'), workspace:document.getElementById('workspace'), bar:document.getElementById('workspace-bar'), label:document.getElementById('workspace-label'), status:document.getElementById('frame-status'),statusTitle:document.getElementById('frame-status-title'),statusDesc:document.getElementById('frame-status-desc'), spinner:document.getElementById('frame-spinner'),retry:document.getElementById('frame-retry'),eval:document.getElementById('frame-eval'),sala:document.getElementById('frame-sala')
+  };
+  const configs={evaluaciones:{frame:elements.eval, path:'/evaluacion/',root:'root', label:'Asistente de Evaluación', loaded:false,ready:false},salagrama:{frame:elements.sala,path:'/salagrama/',root:'app',label:'Salagrama',loaded:false,ready:false}};
+  let current='inicio', pollId=null;
+  const setStatus=(shown,title,desc,error=false)=>{
+    elements.status.hidden=!shown;
+    if(shown){elements.statusTitle.textContent=title;elements.statusDesc.textContent=desc;elements.spinner.hidden=error;elements.retry.hidden=!error;}
+  };
+  const checkReady=(config)=>{
+    try{return Boolean(config.frame.contentDocument?.getElementById(config.root)?.childElementCount)}catch{return false;}
+  };
+  const startFrame=(name,restart=false)=>{
+    const config=configs[name];if(!config || (config.loaded&&!restart))return;
+    config.loaded=true;config.ready=false;
+    setStatus(true,'Abriendo '+config.label+'…','Cargando la herramienta y sus recursos. Puede requerir conexión a Internet.');
+    try{
+      config.frame.src=config.path;
+      config.frame.onload=()=>{
+        if(checkReady(config)){
+          config.ready=true;
+          if(current===name)setStatus(false);
+        }
+      };
+    }catch(err){config.loaded=false;setStatus(true,'No se pudo abrir la herramienta',err.message||'Error al cargar el módulo.',true);return;}
+    let attempts=0;
+    if(pollId)clearInterval(pollId);
+    pollId=setInterval(()=>{
+      if(current!==name){clearInterval(pollId);pollId=null;return;}
+      if(checkReady(config)){
+        config.ready=true;setStatus(false);clearInterval(pollId);pollId=null;
+        return;
+      }
+      if(++attempts>=80){clearInterval(pollId);pollId=null;setStatus(true,'No fue posible terminar la carga','Revisa tu conexión a Internet y pulsa Reintentar. El portal necesita bibliotecas externas para ejecutar esta herramienta.',true);}
+    },350);
+  };
+  const routeFromHash=()=>{
+    const raw=location.hash.slice(1).replace(/^\/+/, '').split(/[/?]/)[0].toLowerCase();
+    return ROUTES[raw]||'inicio';
+  };
+  const applyRoute=()=>{
+    const next=routeFromHash(); current=next;
+    const isHome=next==='inicio';
+    elements.home.hidden=!isHome;elements.workspace.hidden=isHome;elements.bar.hidden=isHome;
+    elements.eval.hidden=next!=='evaluaciones';elements.sala.hidden=next!=='salagrama';
+    if(isHome){setStatus(false);if(pollId){clearInterval(pollId);pollId=null;}}
+    else{
+      const config=configs[next];elements.label.textContent=config.label;
+      if(!config.loaded)startFrame(next);
+      else if(config.ready)setStatus(false);
+      else startFrame(next,true);
+      try{config.frame.contentWindow?.dispatchEvent(new Event('resize'));}catch{}
+    }
+    for(const [name,id] of [['inicio','nav-home'],['evaluaciones','nav-eval'],['salagrama','nav-sala']]){
+      const a=document.getElementById(id);
+      if(name===next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    }
+    document.title=(isHome?'DocenteKit':configs[next].label+' · DocenteKit');
+  };
+  window.addEventListener('hashchange', applyRoute);
+  elements.retry.addEventListener('click',()=>{if(current!=='inicio')startFrame(current,true);});
+  document.getElementById('work-fullscreen').addEventListener('click',async()=>{
+    const frame=configs[current]?.frame;
+    if(!frame)return;
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await frame.requestFullscreen();}
+    catch{setStatus(true,'Pantalla completa no disponible','Este navegador bloqueó el modo de pantalla completa. Puedes seguir trabajando normalmente.',true);}
+  });
+  // Componente de apoyo común: se inicializa solo cuando se solicita.
+  const dialog=document.getElementById('donate-dialog');
+  const info=document.getElementById('donate-info');
+  const error=document.getElementById('paypal-error');
+  const sdkUrl='https://www.paypal.com/sdk/js?client-id=BAAmBTG3gcj6ogfhh7kIEhyU9GIPlUqPxHIGkg1T5V_IR3SfMEYv8x-MtLBgZCiRTCWwaHLbtPH-ggK-70&components=hosted-buttons&disable-funding=venmo&currency=USD';
+  let paypalPromise=null,paypalReady=false,paypalBusy=false;
+  const getSdk=()=>{
+    if(window.paypal?.HostedButtons)return Promise.resolve();
+    if(paypalPromise)return paypalPromise;
+    paypalPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src=sdkUrl;script.async=true;script.referrerPolicy='no-referrer';
+      const timeout=setTimeout(()=>{script.remove();reject(new Error('Tiempo de espera agotado'))},25000);
+      script.onload=()=>{clearTimeout(timeout);if(window.paypal?.HostedButtons)resolve();else reject(new Error('El SDK de PayPal no se inició correctamente.'));};
+      script.onerror=()=>{clearTimeout(timeout);script.remove();reject(new Error('No se pudo cargar el SDK de PayPal.'));};
+      document.head.appendChild(script);
+    }).catch(err=>{paypalPromise=null;throw err;});
+    return paypalPromise;
+  };
+  const showPayPal=async()=>{
+    if(!dialog.open)dialog.showModal();
+    if(paypalBusy||paypalReady)return;
+    paypalBusy=true;info.hidden=false;info.textContent='Conectando con PayPal…';error.hidden=true;
+    try{
+      await getSdk();
+      const target=document.getElementById('portal-paypal-container');target.replaceChildren();
+      await window.paypal.HostedButtons({hostedButtonId:'BLSCMKBK9VWRW'}).render('#portal-paypal-container');
+      paypalReady=true;info.hidden=true;
+    }catch(err){console.warn('PayPal:',err);error.hidden=false;info.hidden=true;}
+    finally{paypalBusy=false;}
+  };
+  document.getElementById('portal-donate').addEventListener('click',showPayPal);
+  document.getElementById('donate-close').addEventListener('click',()=>dialog.close());
+  document.getElementById('paypal-retry').addEventListener('click',()=>{paypalReady=false;showPayPal();});
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  applyRoute();
+})();
+</script>
+</body></html>

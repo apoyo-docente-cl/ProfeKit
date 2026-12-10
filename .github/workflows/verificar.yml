@@ -1,0 +1,31 @@
+name: Verificar DocenteKit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  construir-y-probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar que no haya secretos en el proyecto
+        run: node scripts/verificar-repositorio.mjs
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+      - name: Construir sitio
+        run: npm run build
+      - name: Ejecutar pruebas estáticas
+        run: npm run test:static

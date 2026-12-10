@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "docentekit",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {"name": "AI_QUOTA", "class_name": "QuotaLedger"}
+    ]
+  },
+  "migrations": [
+    {"tag": "v1", "new_sqlite_classes": ["QuotaLedger"]}
+  ],
+  "vars": {
+    "AI_REQUESTS_PER_IP_DAY": "12",
+    "AI_MONTHLY_MAX_REQUESTS": "600"
+  }
+}
