@@ -121,7 +121,20 @@ put(path.join(dist,'index.html'),portal);
  for(const [modulePath,name] of needed){
    let filename;
    try{filename=require.resolve(modulePath,{paths:[root]});}
-   catch(e){missing.push(modulePath);continue;}
+   catch(e){
+     // Node's package "exports" may forbid require.resolve of bundled UMD files
+     // even though the files exist on disk (React 18/react-dom 18).
+     try {
+       const packageName=modulePath.startsWith('@')
+         ? modulePath.split('/').slice(0,2).join('/')
+         : modulePath.split('/')[0];
+       const packageRoot=path.dirname(require.resolve(packageName+'/package.json',{paths:[root]}));
+       const relative=modulePath.slice(packageName.length+1);
+       const candidate=path.join(packageRoot,relative);
+       if(!fs.existsSync(candidate))throw new Error('Vendor file not found');
+       filename=candidate;
+     } catch {missing.push(modulePath);continue;}
+   }
    fs.copyFileSync(filename,path.join(vendor,name));
  }
  console.log(`DocenteKit build: ${candidates.size} class candidates, CSS ${Math.round(sheet.length/1024)} KiB, ${needed.length-missing.length}/${needed.length} libraries locally bundled`);
